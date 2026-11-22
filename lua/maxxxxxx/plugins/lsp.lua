@@ -71,6 +71,12 @@ return {
                 "sqls",
             },
 
+            automatic_enable = {
+                exclude = {
+                    "luau_lsp",
+                },
+            },
+
             handlers = {
                 function(server_name)
                     if server_name == "luau_lsp" then
