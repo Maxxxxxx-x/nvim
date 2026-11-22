@@ -9,14 +9,15 @@ return {
             formatters_by_ft = {
                 luau = { "stylua" },
                 lua = { "stylua" },
-                svelte = { "oxfmt", "oxlint", "prettierd", "prettier", stop_after_first = true },
-                typescript = { "oxfmt", "oxlint", "prettierd", "prettier", stop_after_first = true },
-                javascript = { "oxfmt", "oxlint", "prettierd", "prettier", stop_after_first = true },
-                typescriptreact = { "oxfmt", "oxlint", "prettierd", "prettier", stop_after_first = true },
-                javascriptreact = { "oxfmt", "oxlint", "prettierd", "prettier", stop_after_first = true },
+                svelte = { "oxfmt", "prettierd", "prettier", stop_after_first = true },
+                typescript = { "oxfmt", "prettierd", "prettier", stop_after_first = true },
+                javascript = { "oxfmt", "prettierd", "prettier", stop_after_first = true },
+                typescriptreact = { "oxfmt", "prettierd", "prettier", stop_after_first = true },
+                javascriptreact = { "oxfmt", "prettierd", "prettier", stop_after_first = true },
                 go = { "gofmt" },
                 c = { "clang-format" },
                 cpp = { "clang-format" },
+                sql = { "sqruff" },
             },
 
             formatters = {
@@ -46,7 +47,7 @@ return {
             format_on_save = {
                 lsp_fallback = true,
                 async = false,
-                timeout_ms = 500,
+                timeout_ms = 1000,
             },
         })
     end,
