@@ -1,7 +1,7 @@
 return {
     "neovim/nvim-lspconfig",
 
-    event = { "BufReadPre", "BufNewFile" },
+    event = { "BufReadPre", "BufNewFile", "FileType" },
 
     dependencies = {
         "williamboman/mason-lspconfig.nvim",
