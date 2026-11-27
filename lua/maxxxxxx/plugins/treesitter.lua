@@ -1,6 +1,5 @@
 return {
     "nvim-treesitter/nvim-treesitter",
-    version = false,
     build = ":TSUpdate",
     event = { "BufReadPost", "BufNewFile" },
     cmd = { "TSUpdate", "TSInstall" },
@@ -16,7 +15,6 @@ return {
             "jsdoc",
             "json",
             "lua",
-            "luau",
             "luadoc",
             "markdown",
             "markdown_inline",
@@ -33,8 +31,23 @@ return {
     config = function(_, opts)
         require("nvim-treesitter").setup(opts)
 
+        vim.api.nvim_create_autocmd("User", {
+            pattern = "TSUpdate",
+            callback = function()
+                local parsers = require("nvim-treesitter.parsers")
+
+                parsers.luau = {
+                    install_info = {
+                        url = "https://github.com/0hirume/tree-sitter-luau",
+                        branch = "main",
+                        queries = "queries/neovim",
+                    },
+                }
+            end,
+        })
+
         vim.api.nvim_create_autocmd({ "FileType" }, {
-            pattern = "svelte",
+            pattern = { "svelte", "luau" },
             callback = function()
                 vim.treesitter.start()
             end,
