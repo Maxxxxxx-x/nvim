@@ -31,6 +31,8 @@ return {
         sourcemap = {
             enabled = true,
             autogenerate = true,
+            include_non_scripts = true,
+            rojo_path = "rojo",
             rojo_project_file = "default.project.json",
             sourcemap_file = "sourcemap.json",
         },
@@ -41,6 +43,7 @@ return {
         },
 
         fflags = {
+            enable_by_default = true,
             enable_new_resolver = true,
             sync = true,
         },
